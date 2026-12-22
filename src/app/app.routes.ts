@@ -6,6 +6,8 @@ import { AppsComponent } from './pages/dashboard/pages/apps/apps.component';
 import { DetailComponent } from './pages/dashboard/pages/detail/detail.component';
 import { BuildsComponent } from './pages/dashboard/pages/detail/pages/builds/builds.component';
 import { BuildsDetailComponent } from './pages/dashboard/pages/detail/pages/builds/pages/detail/builds-detail.component';
+import { DeploymentsComponent } from './pages/dashboard/pages/detail/pages/deployments/deployments.component';
+import { DeploymentsDetailComponent } from './pages/dashboard/pages/detail/pages/deployments/pages/detail/deployments-detail.component';
 import { unsavedHomeGuard } from './pages/dashboard/pages/detail/pages/home/guards/unsaved.guard';
 import { HomeComponent } from './pages/dashboard/pages/detail/pages/home/home.component';
 import { unsavedLabelsGuard } from './pages/dashboard/pages/detail/pages/labels/guards/unsaved.guard';
@@ -62,6 +64,14 @@ export const routes: Routes = [
             children: [
               { path: '', component: BuildsDetailComponent },
               { path: ':buildId', component: BuildsDetailComponent },
+            ],
+          },
+          {
+            path: 'deployments',
+            component: DeploymentsComponent,
+            children: [
+              { path: '', component: DeploymentsDetailComponent },
+              { path: ':deploymentId', component: DeploymentsDetailComponent },
             ],
           },
           {

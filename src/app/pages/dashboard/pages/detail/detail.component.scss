@@ -13,6 +13,7 @@
     height: 100%;
     width: 300px;
     min-width: 300px;
+    overflow-y: auto;
     background-color: var(--p-content-background);
 
     &__info {
@@ -76,5 +77,20 @@
   &__content {
     width: 100%;
     overflow: auto;
+  }
+
+  @media (max-width: 800px) {
+    flex-direction: column;
+
+    &__menu {
+      width: 100%;
+      min-width: 0;
+      max-height: 14rem;
+      flex-shrink: 0;
+    }
+
+    &__content {
+      flex: 1;
+    }
   }
 }

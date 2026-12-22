@@ -1,0 +1,44 @@
+<div class="deployments">
+  <h1>Deployments</h1>
+  <div class="deployments__content">
+    <div class="deployments__content__logs">
+      <router-outlet></router-outlet>
+    </div>
+    <div class="deployments__content__list">
+      @if (deployments(); as history) {
+        @for (deployment of history; track deployment.id) {
+          <p-button
+            [routerLink]="['/apps', appId(), 'deployments', deployment.id]"
+            [severity]="selectedId() === deployment.id ? 'primary' : 'secondary'"
+          >
+            <div class="deployments__content__list__item">
+              <i class="pi pi-cloud-upload"></i>
+              <span>{{ deployment.createdAt | date : "dd/MM/yyyy HH:mm" }}</span>
+              <p-button
+                [severity]="severity[deployment.status]"
+                size="small"
+                [rounded]="true"
+                class="deployments__content__list__item__status"
+                >{{ deployment.status }}</p-button
+              >
+            </div>
+          </p-button>
+        } @empty {
+          <p-button
+            (click)="deploy()"
+            label="Deploy now"
+            icon="pi pi-cloud-upload"
+            severity="contrast"
+            [disabled]="waiting() || building() || !!deploying()"
+          ></p-button>
+        }
+      } @else if (deployments() === null) {
+        <span>Couldn’t load deployment history.</span>
+      } @else {
+        @for (item of [1, 2, 3, 4, 5, 6, 7]; track item) {
+          <p-skeleton height="44px"></p-skeleton>
+        }
+      }
+    </div>
+  </div>
+</div>

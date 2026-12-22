@@ -1,0 +1,20 @@
+<div class="detail">
+  <div class="detail__follow">
+    <div>
+      <p-checkbox [binary]="true" [(ngModel)]="follow" inputId="follow" />
+      <label for="follow">Follow logs</label>
+    </div>
+    @if (deployment()?.buildId) {
+    <p-button
+      [routerLink]="['/apps', deployment()?.appId, 'builds', deployment()?.buildId]"
+      icon="pi pi-hammer"
+      label="View build"
+      severity="secondary"
+      size="small"
+    ></p-button>
+    }
+  </div>
+  <div #logElement class="detail__logs">
+    <pre>{{ deployment() === null ? "Couldn’t load this deployment." : deployment()?.log || "No logs." }}</pre>
+  </div>
+</div>

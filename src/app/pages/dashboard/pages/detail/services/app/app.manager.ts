@@ -195,6 +195,25 @@ export class AppManagerService {
     shareReplay({ refCount: true, bufferSize: 1 })
   );
 
+  deployApp() {
+    return combineLatest([this.app$, this.builds$]).pipe(
+      take(1),
+      switchMap(([app, builds]) => {
+        if (app.mode === 'REPOSITORY' && !builds.some((build) => build.status === 'SUCCESS')) {
+          return this.#buildsService.createBuild(app.id);
+        }
+
+        if (app.status === 'running' || app.status === 'restarting') {
+          return this.#appsService.stopApp(app.id).pipe(
+            switchMap(() => this.#appsService.startApp(app.id))
+          );
+        }
+
+        return this.#appsService.startApp(app.id);
+      })
+    );
+  }
+
   startApp() {
     return this.app$.pipe(
       take(1),

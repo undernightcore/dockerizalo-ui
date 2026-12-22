@@ -80,6 +80,12 @@
       ></p-button>
       }
       <p-button
+        [routerLink]="['/apps', app()?.id, 'deployments']"
+        label="Deployments"
+        [severity]="route() === 'deployments' ? 'primary' : 'secondary'"
+        icon="pi pi-cloud-upload"
+      ></p-button>
+      <p-button
         [routerLink]="['/apps', app()?.id, 'volumes']"
         label="Volumes"
         [severity]="route() === 'volumes' ? 'primary' : 'secondary'"
